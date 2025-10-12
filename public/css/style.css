@@ -71,11 +71,6 @@ body::before {
     right: 2rem;
 }
 
-/* .label-baloon {
-    display: flex;
-    justify-content: center;
-} */
-
 .baloon:hover {
     transform: translateY(-3px);
     box-shadow: 8px 6px 16px white;
@@ -152,6 +147,10 @@ body::before {
 .wrap-faq {
     display: flex;
     gap: 50px;
+}
+
+.label-baloon {
+    width: 90%;
 }
 
 .baloon-info {
@@ -273,6 +272,63 @@ body::before {
     align-items: center;
 }
 
+body.dark {
+    background: #0f172a;
+    color: #f8fafc;
+}
+
+body.dark .baloon,
+body.dark .faq-info {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: #93c5fd;
+    box-shadow: none;
+}
+
+body.dark .p-baloon {
+    color: #93c5fd;
+}
+
+body.dark .heading {
+    background: linear-gradient(to right, #38bdf8, #3b82f6);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.action-buttons {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 1rem;
+    margin: 1rem 0rem;
+    flex-wrap: wrap;
+}
+
+.btn-baloon {
+    background: linear-gradient(135deg, #024ec7, #2563eb);
+    color: white;
+    font-weight: 600;
+    padding: 0.6rem 1.2rem;
+    border-radius: 12px;
+    box-shadow: 4px 4px 4px white;
+    text-decoration: none;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.btn-baloon:hover {
+    transform: translateY(-3px);
+    box-shadow: 8px 6px 16px white;
+    background: linear-gradient(135deg, #2563eb, #004ec6);
+}
+
+.btn-baloon:active {
+    opacity: 0.9;
+    transform: scale(0.98);
+}
+
 @keyframes float {
     0%,
     100% {
@@ -280,5 +336,132 @@ body::before {
     }
     50% {
         transform: translateY(-6px);
+    }
+}
+
+@media print {
+    .no-print {
+        display: none !important;
+    }
+
+    input[type="checkbox"] {
+        display: none !important;
+    }
+}
+
+@media (max-width: 992px) {
+    .leader h1 {
+        font-size: 2.5rem;
+    }
+
+    .baloon {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        width: 100%;
+    }
+
+    .wrap-lead i {
+        display: none;
+    }
+
+    .baloon-info {
+        width: 100%;
+    }
+
+    .faq-info {
+        width: 100%;
+    }
+
+    .profile {
+        width: 180px;
+        height: 220px;
+        margin-bottom: 1rem;
+    }
+
+    .profile-info {
+        align-items: center;
+    }
+
+    .p-baloon {
+        font-size: 1.2rem;
+        margin-left: 0;
+    }
+
+    .action-buttons {
+        justify-content: center;
+    }
+
+    .btn-baloon {
+        padding: 0.5rem 1rem;
+        font-size: 0.95rem;
+    }
+}
+
+@media (max-width: 768px) {
+    body {
+        background-attachment: scroll;
+    }
+
+    .leader h1 {
+        font-size: 2rem;
+    }
+
+    .baloon {
+        width: 100%;
+        gap: 1rem;
+        padding: 0.8rem;
+    }
+
+    .p-baloon {
+        font-size: 1rem;
+    }
+
+    .faq-center {
+        align-items: flex-start;
+        gap: 0.5rem;
+        margin-bottom: 1rem;
+    }
+
+    .faq-center i {
+        position: static !important;
+    }
+
+    .faq-center p {
+        margin-left: 0 !important;
+    }
+
+    .baloon-info {
+        text-align: center;
+        gap: 0.5rem;
+    }
+
+    .btn-baloon {
+        padding: 0.5rem 0.8rem;
+        font-size: 0.9rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .leader h1 {
+        font-size: 1.7rem;
+    }
+
+    .p-baloon {
+        font-size: 0.95rem;
+    }
+
+    .profile {
+        width: 150px;
+        height: 180px;
+    }
+
+    .btn-baloon {
+        padding: 0.4rem 0.8rem;
+        font-size: 0.85rem;
+    }
+
+    .baloon-info {
+        padding: 0.8rem;
     }
 }
